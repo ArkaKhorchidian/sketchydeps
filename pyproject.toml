@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sketchydeps"
+version = "0.1.0"
+description = "Is anything sketchy installed? Checks your Python env and node_modules for typosquats, known malware, brand-new releases, install scripts and .pth tricks."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Arka Khorchidian" }]
+requires-python = ">=3.9"
+dependencies = ["rich>=13"]
+keywords = ["security", "supply-chain", "typosquatting", "malware", "npm", "pypi", "osv", "dependencies", "devsecops", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+sketchydeps = "sketchydeps.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ArkaKhorchidian/sketchydeps"
+Issues = "https://github.com/ArkaKhorchidian/sketchydeps/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sketchydeps"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["docs", ".github"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
