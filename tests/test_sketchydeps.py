@@ -50,6 +50,18 @@ def test_lookalike_npm(name, target):
     assert Popular(TOP_NPM).lookalike(name) == target
 
 
+@pytest.mark.parametrize("name,target", [
+    # an npm scope can only be published to by its owner, so siblings in the same scope aren't typosquats
+    ("@aws-sdk/client-dms", None), ("@aws-sdk/client-ebs", None), ("@sentry/nestjs", None),
+    # a lookalike in another scope, or outside any scope, still is
+    ("@aws-sdx/client-kms", "@aws-sdk/client-kms"), ("@awssdk/client-kms", "@aws-sdk/client-kms"),
+    ("sentry-nextjs", "@sentry/nextjs"),
+])
+def test_lookalike_npm_scopes(name, target):
+    top = ["@aws-sdk/client-kms", "@aws-sdk/client-ecs", "@sentry/nextjs"]
+    assert Popular(top).lookalike(name) == target
+
+
 # ---------------------------------------------------------------------------
 # Inventory
 # ---------------------------------------------------------------------------

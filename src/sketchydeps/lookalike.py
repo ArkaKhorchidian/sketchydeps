@@ -62,7 +62,7 @@ class Popular:
                 if one_edit(name, p) and not _legit_pair(name, p):
                     return p
         hit = self.by_skel.get(skeleton(name))
-        if hit and hit != name:
+        if hit and hit != name and not _legit_pair(name, hit):
             return hit
         return None
 
@@ -76,4 +76,6 @@ KNOWN_PAIRS = {frozenset(p) for p in [
 def _legit_pair(a: str, b: str) -> bool:
     if frozenset((a, b)) in KNOWN_PAIRS:
         return True
+    if a.startswith("@") and "/" in a and a.split("/", 1)[0] == b.split("/", 1)[0]:
+        return True  # same npm scope: only the scope's owner can publish there, so it can't be a squat
     return a + "s" == b or b + "s" == a  # plurals are usually separate, real projects
